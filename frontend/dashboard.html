@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BizLedger | Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <strong class="brand">BizLedger</strong>
+    <span class="row"><span id="who" class="muted"></span><button id="logout" class="ghost small">Log out</button></span>
+  </header>
+  <main class="wrap">
+    <section class="cards">
+      <div class="card"><small>Total income</small><h2 id="income" class="income">-</h2></div>
+      <div class="card"><small>Total expenses</small><h2 id="expenses" class="expense">-</h2></div>
+      <div class="card"><small>Balance</small><h2 id="balance">-</h2></div>
+    </section>
+
+    <section class="two">
+      <div class="card">
+        <small>Income vs expenses</small>
+        <div class="bar"><div id="barIn" class="fill in"></div></div>
+        <div class="bar"><div id="barOut" class="fill out"></div></div>
+      </div>
+      <div class="card">
+        <small>Spending by category</small>
+        <div id="cats"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Add transaction</h3>
+      <form id="form">
+        <div class="row">
+          <label><input type="radio" name="type" value="income" checked> Income</label>
+          <label><input type="radio" name="type" value="expense"> Expense</label>
+        </div>
+        <div class="row">
+          <input id="amount" type="number" min="0.01" step="0.01" placeholder="Amount" required>
+          <select id="category"></select>
+          <input id="date" type="date" required>
+        </div>
+        <input id="description" type="text" maxlength="100" placeholder="Description (max 100 characters)">
+        <button type="submit">Save</button>
+        <p id="msg"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Transaction history</h3>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Amount</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

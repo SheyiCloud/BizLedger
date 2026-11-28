@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BizLedger | Know what your business earns, spends and keeps</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    #signing { display: none; }
+    .returning #landing { display: none; }
+    .returning #signing { display: block; }
+  </style>
+  <script>
+    // Runs before the page is drawn: coming back from Cognito, so hide the landing content.
+    if (/[?&](code|error)=/.test(location.search)) document.documentElement.className = "returning";
+  </script>
+</head>
+<body>
+  <div id="signing" class="hero"><h1>BizLedger</h1><p>Signing you in…</p></div>
+
+  <div id="landing">
+    <header class="top">
+      <strong class="brand">BizLedger</strong>
+      <span class="row">
+        <button id="login" class="ghost small">Log in</button>
+        <button id="signup" class="small">Sign up</button>
+        <a id="dash" href="dashboard.html" hidden><button class="small">Go to dashboard</button></a>
+      </span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Know what your business earns, spends and keeps.</h1>
+        <p>BizLedger is a simple ledger for small business owners. Record income and expenses in one place and see your balance at a glance.</p>
+        <p id="msg" class="err"></p>
+        <div class="row center">
+          <button id="signup2">Get started free</button>
+          <button id="login2" class="ghost">Log in</button>
+        </div>
+      </section>
+
+      <section class="wrap features">
+        <div class="card"><h3>Track income</h3><p class="muted">Record every sale and payment with a category, date and note.</p></div>
+        <div class="card"><h3>Track expenses</h3><p class="muted">Log rent, supplies, transport and more so nothing slips by.</p></div>
+        <div class="card"><h3>See your balance</h3><p class="muted">Total income, total expenses and what remains, in clear colour.</p></div>
+        <div class="card"><h3>Private by design</h3><p class="muted">Every user sees only their own records, protected by secure sign-in.</p></div>
+      </section>
+
+      <section class="wrap">
+        <div class="card steps">
+          <h3>How it works</h3>
+          <ol>
+            <li>Create an account and verify your email.</li>
+            <li>Add your income and expenses as they happen.</li>
+            <li>Check your dashboard to see where your money stands.</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">BizLedger | Built on AWS serverless services</footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    ["login", "login2"].forEach((id) => $(id).onclick = () => Auth.login(false));
+    ["signup", "signup2"].forEach((id) => $(id).onclick = () => Auth.login(true));
+    (async () => {
+      try {
+        if (await Auth.handleCallback()) { window.location.replace("dashboard.html"); return; }
+      } catch (e) {
+        document.documentElement.className = ""; // show the landing page again so the error is visible
+        $("msg").textContent = e.message;
+      }
+      if (Auth.isLoggedIn()) {
+        $("dash").hidden = false;
+        ["login", "signup", "login2", "signup2"].forEach((id) => $(id).hidden = true);
+      }
+    })();
+  </script>
+</body>
+</html>
