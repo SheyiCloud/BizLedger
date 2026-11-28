@@ -2,7 +2,7 @@
 
 A simple, secure business finance tracker built entirely on **AWS serverless services**. Small business owners record income and expenses and see their total income, total expenses and remaining balance at a glance.
 
-**Live demo:** `<https://d1z0lqca7nz5le.cloudfront.net/>`
+**Live demo:** <https://d1z0lqca7nz5le.cloudfront.net/>
 
 ![Architecture diagram](docs/architecture-diagram.png)
 
