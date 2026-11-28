@@ -1,0 +1,12 @@
+# Real config (public values, but kept out of Git by convention)
+frontend/js/config.js
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Never commit credentials
+*.pem
+*.key
+.env
